@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head><title>Login</title></head>
+<body>
+<div layout:fragment="content">
+<div class="auth-bg">
+  <div class="container">
+    <div class="auth-card mx-auto fade-in-up">
+      <div class="text-center mb-4">
+        <div class="auth-logo gradient-text">📚 BookStore</div>
+        <p style="color:var(--text-muted)" class="mt-1">Welcome back! Sign in to continue.</p>
+      </div>
+
+      <div class="alert alert-danger" th:if="${error}" th:text="${error}"></div>
+      <div class="alert alert-success" th:if="${message}" th:text="${message}"></div>
+      <div class="alert alert-success" th:if="${param.registered}">Registration successful! Please log in.</div>
+
+      <form th:action="@{/login}" method="post">
+        <div class="mb-3">
+          <label class="form-label" for="username"><i class="bi bi-person me-1"></i>Username</label>
+          <input type="text" id="username" name="username" class="form-control"
+                 placeholder="Enter username" required autofocus/>
+        </div>
+        <div class="mb-4">
+          <label class="form-label" for="password"><i class="bi bi-lock me-1"></i>Password</label>
+          <input type="password" id="password" name="password" class="form-control"
+                 placeholder="Enter password" required/>
+        </div>
+        <button type="submit" class="btn btn-primary w-100 py-2" id="btn-login">
+          <i class="bi bi-box-arrow-in-right me-2"></i>Sign In
+        </button>
+      </form>
+
+      <hr class="divider"/>
+      <p class="text-center mb-0" style="color:var(--text-muted)">
+        Don't have an account?
+        <a th:href="@{/register}" class="fw-bold">Create one</a>
+      </p>
+
+      <div class="mt-4 p-3 rounded" style="background:var(--surface2);font-size:0.82rem;color:var(--text-muted)">
+        <strong style="color:var(--text)">Demo Credentials:</strong><br/>
+        Admin: <code>admin</code> / <code>admin123</code><br/>
+        Customer: <code>john</code> / <code>john123</code>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head><title>Edit Book</title></head>
+<body>
+<div layout:fragment="content">
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="section-title">Edit Book</h1>
+        <a th:href="@{/admin/books}" class="btn btn-secondary"><i class="bi bi-arrow-left me-1"></i>Back</a>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><i class="bi bi-pencil me-2"></i>Edit: <span th:text="${book.title}"></span></div>
+        <div class="card-body">
+          <form th:action="@{/admin/books/save}" th:object="${book}" method="post">
+            <input type="hidden" th:field="*{id}"/>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label">Title *</label>
+                <input type="text" th:field="*{title}" class="form-control" required/>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Author *</label>
+                <input type="text" th:field="*{author}" class="form-control" required/>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label">ISBN</label>
+                <input type="text" th:field="*{isbn}" class="form-control"/>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label">Price ($) *</label>
+                <input type="number" th:field="*{price}" class="form-control" step="0.01" min="0.01" required/>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label">Stock Quantity *</label>
+                <input type="number" th:field="*{stockQuantity}" class="form-control" min="0" required/>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Category *</label>
+                <select name="categoryId" class="form-select" required>
+                  <option th:each="cat : ${categories}"
+                          th:value="${cat.id}"
+                          th:text="${cat.name}"
+                          th:selected="${book.category != null and book.category.id == cat.id}"></option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Image URL</label>
+                <input type="url" th:field="*{imageUrl}" class="form-control"/>
+              </div>
+              <div class="col-12">
+                <label class="form-label">Description</label>
+                <textarea th:field="*{description}" class="form-control" rows="3"></textarea>
+              </div>
+              <div class="col-12 d-flex gap-2">
+                <button type="submit" class="btn btn-primary px-4" id="btn-save-book">
+                  <i class="bi bi-save me-2"></i>Save Changes
+                </button>
+                <a th:href="@{/admin/books}" class="btn btn-secondary">Cancel</a>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+</div>
+</body>
+</html>

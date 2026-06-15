@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head><title>Order Detail</title></head>
+<body>
+<div layout:fragment="content">
+<div class="container py-5">
+
+  <a th:href="@{/orders/history}" class="btn btn-secondary mb-4">
+    <i class="bi bi-arrow-left me-1"></i>Back to Orders
+  </a>
+
+  <div class="row g-4">
+    <!-- Items -->
+    <div class="col-lg-8">
+      <div class="card mb-4">
+        <div class="card-header d-flex justify-content-between align-items-center">
+          <span><i class="bi bi-bag me-2"></i>Order #<span th:text="${order.id}"></span></span>
+          <span class="order-status-badge"
+                th:classappend="'status-' + ${order.status}"
+                th:text="${order.status}">STATUS</span>
+        </div>
+        <div class="card-body p-0">
+          <table class="table mb-0">
+            <thead>
+              <tr>
+                <th class="ps-4">Book</th>
+                <th>Qty</th>
+                <th>Unit Price</th>
+                <th class="pe-4 text-end">Subtotal</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr th:each="item : ${order.items}">
+                <td class="ps-4">
+                  <div class="fw-bold" th:text="${item.book.title}"></div>
+                  <small style="color:var(--text-muted)" th:text="${item.book.author}"></small>
+                </td>
+                <td th:text="${item.quantity}"></td>
+                <td th:text="'$' + ${#numbers.formatDecimal(item.price, 1, 2)}"></td>
+                <td class="pe-4 text-end fw-bold"
+                    th:text="'$' + ${#numbers.formatDecimal(item.price.multiply(new java.math.BigDecimal(item.quantity)), 1, 2)}"></td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <td colspan="3" class="ps-4 fw-bold text-end pe-3">Total:</td>
+                <td class="pe-4 text-end gradient-text fw-bold fs-5"
+                    th:text="'$' + ${#numbers.formatDecimal(order.totalAmount, 1, 2)}"></td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sidebar -->
+    <div class="col-lg-4">
+      <div class="order-summary-card mb-4">
+        <h5 class="fw-bold mb-3">Order Details</h5>
+        <div class="mb-2">
+          <small style="color:var(--text-muted)">Order Date</small>
+          <p class="mb-0 fw-bold" th:text="${#temporals.format(order.orderDate, 'dd MMM yyyy, HH:mm')}"></p>
+        </div>
+        <div class="mb-2">
+          <small style="color:var(--text-muted)">Status</small>
+          <p class="mb-0">
+            <span class="order-status-badge"
+                  th:classappend="'status-' + ${order.status}"
+                  th:text="${order.status}"></span>
+          </p>
+        </div>
+        <div class="mb-2">
+          <small style="color:var(--text-muted)">Shipping Address</small>
+          <p class="mb-0 fw-bold" th:text="${order.shippingAddress}">Address</p>
+        </div>
+        <hr class="divider"/>
+        <div class="d-flex justify-content-between fw-bold fs-5">
+          <span>Total Paid</span>
+          <span class="gradient-text" th:text="'$' + ${#numbers.formatDecimal(order.totalAmount, 1, 2)}"></span>
+        </div>
+      </div>
+
+      <div class="order-summary-card" th:if="${order.payment != null}">
+        <h5 class="fw-bold mb-3"><i class="bi bi-credit-card me-2"></i>Payment Info</h5>
+        <div class="mb-2">
+          <small style="color:var(--text-muted)">Method</small>
+          <p class="mb-0 fw-bold" th:text="${order.payment.paymentMethod}">Method</p>
+        </div>
+        <div class="mb-2">
+          <small style="color:var(--text-muted)">Status</small>
+          <p class="mb-0">
+            <span class="badge" style="background:var(--accent)" th:text="${order.payment.status}"></span>
+          </p>
+        </div>
+        <div>
+          <small style="color:var(--text-muted)">Transaction ID</small>
+          <p class="mb-0" style="font-family:monospace;font-size:0.85rem" th:text="${order.payment.transactionId}">TXN</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</div>
+</body>
+</html>

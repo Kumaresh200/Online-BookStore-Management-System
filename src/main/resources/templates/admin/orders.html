@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head><title>Admin - Orders</title></head>
+<body>
+<div layout:fragment="content">
+<div class="container py-5">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h1 class="section-title">Order Management</h1>
+      <p class="section-subtitle mb-0" th:text="${orders.size()} + ' total orders'"></p>
+    </div>
+    <a th:href="@{/admin/dashboard}" class="btn btn-secondary"><i class="bi bi-arrow-left me-1"></i>Dashboard</a>
+  </div>
+
+  <div class="card">
+    <div class="card-body p-0">
+      <table class="table mb-0">
+        <thead>
+          <tr>
+            <th class="ps-4">#</th>
+            <th>Customer</th>
+            <th>Date</th>
+            <th>Items</th>
+            <th>Total</th>
+            <th>Status</th>
+            <th class="pe-4 text-end">Update Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr th:each="order : ${orders}">
+            <td class="ps-4 fw-bold">
+              <a th:href="@{/orders/{id}(id=${order.id})}" style="color:var(--primary)">#<span th:text="${order.id}"></span></a>
+            </td>
+            <td>
+              <div class="fw-bold" th:text="${order.user.fullName ?: order.user.username}"></div>
+              <small style="color:var(--text-muted)" th:text="${order.user.email}"></small>
+            </td>
+            <td th:text="${#temporals.format(order.orderDate, 'dd MMM yyyy')}"></td>
+            <td th:text="${order.items.size()} + ' item(s)'"></td>
+            <td class="fw-bold gradient-text" th:text="'$' + ${#numbers.formatDecimal(order.totalAmount, 1, 2)}"></td>
+            <td>
+              <span class="order-status-badge"
+                    th:classappend="'status-' + ${order.status}"
+                    th:text="${order.status}"></span>
+            </td>
+            <td class="pe-4 text-end">
+              <form th:action="@{/admin/orders/{id}/status(id=${order.id})}" method="post"
+                    class="d-flex gap-2 justify-content-end">
+                <select name="status" class="form-select form-select-sm" style="width:auto">
+                  <option th:each="s : ${statuses}"
+                          th:value="${s}"
+                          th:text="${s}"
+                          th:selected="${order.status == s}"></option>
+                </select>
+                <button type="submit" class="btn btn-success btn-sm">
+                  <i class="bi bi-check"></i>
+                </button>
+              </form>
+            </td>
+          </tr>
+          <tr th:if="${orders.isEmpty()}">
+            <td colspan="7" class="text-center py-5" style="color:var(--text-muted)">
+              No orders yet.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head><title>Register</title></head>
+<body>
+<div layout:fragment="content">
+<div class="auth-bg">
+  <div class="container">
+    <div class="auth-card mx-auto fade-in-up" style="max-width:500px">
+      <div class="text-center mb-4">
+        <div class="auth-logo gradient-text">📚 BookStore</div>
+        <p style="color:var(--text-muted)" class="mt-1">Create your free account today.</p>
+      </div>
+
+      <div class="alert alert-danger" th:if="${error}" th:text="${error}"></div>
+
+      <form th:action="@{/register}" th:object="${user}" method="post">
+        <div class="row g-3">
+          <div class="col-12">
+            <label class="form-label"><i class="bi bi-person me-1"></i>Username *</label>
+            <input type="text" th:field="*{username}" class="form-control" placeholder="Choose a username" required/>
+            <small class="text-danger" th:if="${#fields.hasErrors('username')}" th:errors="*{username}"></small>
+          </div>
+          <div class="col-12">
+            <label class="form-label"><i class="bi bi-envelope me-1"></i>Email *</label>
+            <input type="email" th:field="*{email}" class="form-control" placeholder="your@email.com" required/>
+            <small class="text-danger" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></small>
+          </div>
+          <div class="col-12">
+            <label class="form-label"><i class="bi bi-lock me-1"></i>Password *</label>
+            <input type="password" th:field="*{password}" class="form-control" placeholder="Min 6 characters" required/>
+            <small class="text-danger" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></small>
+          </div>
+          <div class="col-12">
+            <label class="form-label"><i class="bi bi-person-badge me-1"></i>Full Name</label>
+            <input type="text" th:field="*{fullName}" class="form-control" placeholder="Your full name"/>
+          </div>
+          <div class="col-12">
+            <label class="form-label"><i class="bi bi-telephone me-1"></i>Phone</label>
+            <input type="text" th:field="*{phone}" class="form-control" placeholder="Phone number"/>
+          </div>
+          <div class="col-12">
+            <label class="form-label"><i class="bi bi-geo-alt me-1"></i>Address</label>
+            <textarea th:field="*{address}" class="form-control" rows="2" placeholder="Your address"></textarea>
+          </div>
+          <div class="col-12">
+            <button type="submit" class="btn btn-primary w-100 py-2" id="btn-register">
+              <i class="bi bi-person-check me-2"></i>Create Account
+            </button>
+          </div>
+        </div>
+      </form>
+
+      <hr class="divider"/>
+      <p class="text-center mb-0" style="color:var(--text-muted)">
+        Already have an account? <a th:href="@{/login}" class="fw-bold">Sign in</a>
+      </p>
+    </div>
+  </div>
+</div>
+</div>
+</body>
+</html>
